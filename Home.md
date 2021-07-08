@@ -4,7 +4,7 @@ This tutorial is for setting up a working environment with a PostgreSQL database
 
 We provide two options to build the environment: 
  - (Option-1) using an AWS EC2 image; 
- - [(Option-2) building from scratch on an RedHat/CentOS Linux 8 machine]();
+ - [(Option-2) building from scratch on an RedHat/CentOS Linux 8 machine](https://github.com/malivamlvis/maliva/wiki/Option-2-building-from-scratch-on-a-RedHat-CentOS-8-machine);
 
 
 
