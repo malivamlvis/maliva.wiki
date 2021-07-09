@@ -161,3 +161,43 @@ Assume the csv file downloaded is located `/home/ec2-user/yellow_tripdata_2010-0
 ```bash
 sed $'s/\r$//' /home/ec2-user/yellow_tripdata_2010-01.csv | sed '/^$/d' | psql -U postgres -d nyc -c "COPY yellow_tripdata_staging (vendor_id,tpep_pickup_datetime,tpep_dropoff_datetime,passenger_count,trip_distance,pickup_longitude,pickup_latitude,rate_code_id,store_and_fwd_flag,dropoff_longitude,dropoff_latitude,payment_type,fare_amount,extra,mta_tax,tip_amount,tolls_amount,total_amount) FROM stdin CSV HEADER;"
 ```
+This took me 3 minutes to load.
+
+#### Prepare interesting table and indexes
+Enter `psql`
+```bash
+psql -d nyc -U postgres
+```
+Create table, populate data and create indexes:
+```sql
+-- nyc_15m
+CREATE TABLE nyc_15m (
+  id bigint primary key,
+  pickup_datetime timestamp,
+  dropoff_datetime timestamp,
+  passenger_count int,
+  trip_distance numeric,
+  pickup_coordinates point,
+  dropoff_coordinates point,
+  payment_type text,
+  fare_amount numeric,
+  extra numeric,
+  mta_tax numeric,
+  tip_amount numeric,
+  tolls_amount numeric,
+  improvement_surcharge numeric,
+  total_amount numeric
+);
+
+-- populate data to nyc_15m
+INSERT INTO nyc_15m SELECT id, tpep_pickup_datetime::timestamp, tpep_dropoff_datetime::timestamp, passenger_count::integer, trip_distance::numeric, POINT(pickup_longitude, pickup_latitude), POINT(dropoff_longitude, dropoff_latitude), payment_type, fare_amount::numeric, extra::numeric, mta_tax::numeric, tip_amount::numeric, tolls_amount::numeric, improvement_surcharge::numeric, total_amount::numeric FROM yellow_tripdata_staging;
+
+-- create btree on pickup_datetime
+CREATE INDEX idx_nyc_15m_pickup_datetime ON nyc_15m USING BTREE (pickup_datetime);
+
+-- create btree on trip_distance
+CREATE INDEX idx_nyc_15m_trip_distance ON nyc_15m USING BTREE (trip_distance);
+
+-- create rtree on pickup_coordinates
+CREATE INDEX idx_nyc_15m_pickup_coordinates ON nyc_500m USING RTREE (pickup_coordinates);
+```
