@@ -61,10 +61,36 @@ shared_buffers = 256MB                   # min 128kB
 # Memory for creating indexes
 maintenance_work_mem = 512MB             # min 1MB
 ```
+### Exit linux user postgres
+```bash
+exit
+```
 
 ## Install and Configure `pg_hint_plan`
 Note: `pg_hint_plan` is a free extension module for PostgreSQL to support query hints. For more information, refer to [pghintplan.osdn.jp](http://pghintplan.osdn.jp/)
 ### Download `pg_hint_plan` package (here we assume PostgreSQL-9.6 and RedHat 8 Linux)
 ```bash
-
+curl -LJO https://github.com/malivamlvis/maliva/raw/main/install/pg_hint_plan96-1.2.7-1.el7.x86_64.rpm
 ``` 
+### Install `pg_hint_plan`
+```bash
+sudo rpm -ivh pg_hint_plan96-1.2.7-1.el7.x86_64.rpm
+```
+### Configure PostgreSQL to preload `pg_hint_plan`
+```bash
+su - postgres
+# password: maliva
+vi /var/lib/pgsql/9.6/data/postgresql.conf
+```
+Change the value of variable `shared_preload_libraries`
+```bash
+shared_preload_libraries = 'pg_hint_plan'
+```
+### Exit linux user postgres
+```bash
+exit
+```
+### Restart PosgreSQL
+```bash
+sudo systemctl restart postgresql-9.6
+```
