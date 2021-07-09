@@ -1,7 +1,9 @@
-# Pre-requisite
+# 0. Pre-requisite
+
 A machine with RedHat/CentOS 8 linux installed.
 
-## Install and Configure PostgreSQL-9.6
+# 1. Install and Configure PostgreSQL-9.6
+
 ### Install the repository RPM:
 ```bash
 sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
@@ -32,7 +34,9 @@ sudo passwd postgres
 su - postgres
 # password: maliva
 psql -d postgres
+
 postgres=# ALTER USER postgres PASSWORD 'maliva';
+
 postgres=# \q
 ```
 ### Change authentication methods to md5
@@ -66,8 +70,9 @@ maintenance_work_mem = 512MB             # min 1MB
 exit
 ```
 
-## Install and Configure `pg_hint_plan`
+# 2. Install and Configure `pg_hint_plan`
 Note: `pg_hint_plan` is a free extension module for PostgreSQL to support query hints. For more information, refer to [pghintplan.osdn.jp](http://pghintplan.osdn.jp/)
+
 ### Download `pg_hint_plan` package (here we assume PostgreSQL-9.6 and RedHat 8 Linux)
 ```bash
 curl -LJO https://github.com/malivamlvis/maliva/raw/main/install/pg_hint_plan96-1.2.7-1.el7.x86_64.rpm
@@ -93,4 +98,66 @@ exit
 ### Restart PosgreSQL
 ```bash
 sudo systemctl restart postgresql-9.6
+```
+
+# 3. Prepare NYC Taxi Data
+
+### Download `yellow_trip` NYC Taxi data
+Note: here we only download one month (2010-Jan) data for our tutorial purpose. For more data, refer to [nyc-taxi-data](https://github.com/toddwschneider/nyc-taxi-data).
+```bash
+curl -LJO https://s3.amazonaws.com/nyc-tlc/trip+data/yellow_tripdata_2010-01.csv
+```
+This took me 3 minutes to download.
+### Load `yellow_trip` NYC Taxi data
+#### Create `nyc` database
+```bash
+psql -d postgres -U postgres
+
+postgres=# create database nyc;
+
+postgres=# \q
+```
+#### Create staging table
+Enter `psql`
+```bash
+psql -d nyc -U postgres
+```
+Create table:
+```sql
+CREATE TABLE yellow_tripdata_staging (
+  id bigserial primary key,
+  vendor_id text,
+  tpep_pickup_datetime text,
+  tpep_dropoff_datetime text,
+  passenger_count text,
+  trip_distance text,
+  pickup_longitude numeric,
+  pickup_latitude numeric,
+  rate_code_id text,
+  store_and_fwd_flag text,
+  dropoff_longitude numeric,
+  dropoff_latitude numeric,
+  payment_type text,
+  fare_amount text,
+  extra text,
+  mta_tax text,
+  tip_amount text,
+  tolls_amount text,
+  improvement_surcharge text,
+  total_amount text,
+  pickup_location_id text,
+  dropoff_location_id text,
+  congestion_surcharge text,
+  junk1 text,
+  junk2 text
+);
+```
+Exit `psql`:
+```bash
+nyc=# \q
+```
+#### Load staging data
+Assume the csv file downloaded is located `/home/ec2-user/yellow_tripdata_2010-01.csv`
+```bash
+sed $'s/\r$//' /home/ec2-user/yellow_tripdata_2010-01.csv | sed '/^$/d' | psql -U postgres -d nyc -c "COPY yellow_tripdata_staging (vendor_id,tpep_pickup_datetime,tpep_dropoff_datetime,passenger_count,trip_distance,pickup_longitude,pickup_latitude,rate_code_id,store_and_fwd_flag,dropoff_longitude,dropoff_latitude,payment_type,fare_amount,extra,mta_tax,tip_amount,tolls_amount,total_amount) FROM stdin CSV HEADER;"
 ```
