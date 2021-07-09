@@ -1,7 +1,7 @@
-## Pre-requisite
+# Pre-requisite
 A machine with RedHat/CentOS 8 linux installed.
 
-## Install PostgreSQL-9.6
+## Install and Configure PostgreSQL-9.6
 ### Install the repository RPM:
 ```bash
 sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
@@ -61,3 +61,10 @@ shared_buffers = 256MB                   # min 128kB
 # Memory for creating indexes
 maintenance_work_mem = 512MB             # min 1MB
 ```
+
+## Install and Configure `pg_hint_plan`
+Note: `pg_hint_plan` is a free extension module for PostgreSQL to support query hints. For more information, refer to [pghintplan.osdn.jp](http://pghintplan.osdn.jp/)
+### Download `pg_hint_plan` package (here we assume PostgreSQL-9.6 and RedHat 8 Linux)
+```bash
+
+``` 
