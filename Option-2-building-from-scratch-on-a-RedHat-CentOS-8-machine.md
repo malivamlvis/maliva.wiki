@@ -199,5 +199,5 @@ CREATE INDEX idx_nyc_15m_pickup_datetime ON nyc_15m USING BTREE (pickup_datetime
 CREATE INDEX idx_nyc_15m_trip_distance ON nyc_15m USING BTREE (trip_distance);
 
 -- create rtree on pickup_coordinates
-CREATE INDEX idx_nyc_15m_pickup_coordinates ON nyc_500m USING RTREE (pickup_coordinates);
+CREATE INDEX idx_nyc_15m_pickup_coordinates ON nyc_15m USING RTREE (pickup_coordinates);
 ```
