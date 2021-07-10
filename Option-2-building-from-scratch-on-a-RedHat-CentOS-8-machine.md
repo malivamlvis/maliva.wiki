@@ -2,6 +2,8 @@
 
 A machine with RedHat/CentOS 8 linux installed.
 
+_**Note: All the following steps have been tested on an AWS EC2 `t2.micro` virtual machine created using `Red Hat Enterprise Linux 8 (HVM), SSD Volume Type` image with 20 GB volume disk. We highly recommend you to use the same machine to follow the tutorial. Otherwise, accomendation of the following steps are expected.**_
+
 # 1. Install and Configure PostgreSQL-9.6
 
 ### Install the repository RPM:
@@ -200,4 +202,29 @@ CREATE INDEX idx_nyc_15m_trip_distance ON nyc_15m USING BTREE (trip_distance);
 
 -- create rtree on pickup_coordinates
 CREATE INDEX idx_nyc_15m_pickup_coordinates ON nyc_15m USING RTREE (pickup_coordinates);
+```
+
+# 4. Prepare Codebase and Python 3 environment
+### Clone the codebase
+#### Install git
+```bash
+sudo dnf install git
+```
+#### Clone the Github repo
+```bash
+git clone https://github.com/malivamlvis/maliva.git
+```
+### Prepare Python 3 environment
+#### Create the Virtual Environment (Venv)
+```bash
+cd maliva
+python3 -m venv venv
+```
+#### Activate the Virtual Environment
+```bash
+source venv/bin/activate
+```
+#### Install dependencies using `requirements.txt` file
+```bash
+pip install -r requirements.txt
 ```
