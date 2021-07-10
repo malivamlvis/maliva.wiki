@@ -228,3 +228,7 @@ source venv/bin/activate
 ```bash
 pip install -r requirements.txt
 ```
+
+***
+
+_**Congratulations! You have done all the preparation to run `Maliva`!**_
