@@ -226,7 +226,7 @@ source venv/bin/activate
 ```
 #### Install dependencies using `requirements.txt` file
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt --no-cache-dir
 ```
 
 ***
