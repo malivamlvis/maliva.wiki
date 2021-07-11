@@ -2,7 +2,7 @@
 
 A machine with RedHat/CentOS 8 linux installed.
 
-_**Note: All the following steps have been tested on an AWS EC2 `t2.micro` virtual machine created using `Red Hat Enterprise Linux 8 (HVM), SSD Volume Type` image with 20 GB volume disk. We highly recommend you to use the same machine to follow the tutorial. Otherwise, accomendation of the following steps are expected.**_
+_**Note: All the following steps have been tested on an AWS EC2 `t2.medium` virtual machine created using `Red Hat Enterprise Linux 8 (HVM), SSD Volume Type` image with 20 GB volume disk. We highly recommend you to use the same machine to follow the tutorial. Otherwise, accomendation of the following steps are expected.**_
 
 # 1. Install and Configure PostgreSQL-9.6
 
@@ -62,7 +62,7 @@ vi /var/lib/pgsql/9.6/data/postgresql.conf
 Change the following two variables' values to be consistent with your environment (here we assume the machine has 1GB RAM)
 ```bash
 # Data Cache, should be 1/4 of total RAM
-shared_buffers = 256MB                   # min 128kB
+shared_buffers = 1GB                   # min 128kB
 
 # Memory for creating indexes
 maintenance_work_mem = 512MB             # min 1MB
