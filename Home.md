@@ -17,7 +17,7 @@ _**Note: to run any of the following scripts, you will need to do these steps fi
  - (3) Activate the Python 3 virtual environment: `source venv/bin/activate`;
  - (4) Go to the `nyc_15m` folder: `cd nyc_15m`;
 
-### 2.1 Prepare a random query workload
+### 2.1 [optional] Prepare a random query workload
 _**Note: This step includes 5 substeps:**_
  - (1) Create a sample table (10%) for training the `Approximate-QTE` and another sample table (4%) for online selectivity estimation.
  - (2) Generate 400+ random visualization requests based on the 15 million NYC Taxi data.
@@ -32,7 +32,7 @@ To run this step, use the following script or look into it for more information.
 ./prepare_workload_nyc.sh
 ```
 
-### 2.2 Train the Approximate Query Time Estimator (Approximate-QTE)
+### 2.2 [optional] Train the Approximate Query Time Estimator (Approximate-QTE)
 This step will train 7 linear regression models based on the results from 2.1:
  - `sel_nyc_1500k_queries_nyc.csv`. This file holds the estimated selectivities of all the 400+ requests' different possible query conditions on the 10% sample table. They are the input of the linear regression models.
  - `labeled_queries_nyc.csv`. This file holds the labeled query time for each of the `Hinted Query Templates (HQT)` of all 400+ requests. They are the labeled output of the linear regression models.
@@ -44,7 +44,7 @@ To run this step, use the following script or look into it for more information.
 ./run_train_query_estimator_nyc.sh
 ```
 
-### 2.3 Train the MDP-based query generators
+### 2.3 [optional] Train the MDP-based query generators
 We set the time budget as 3 seconds.
 
 #### 2.3.0 Select requests from the workload and split into 3 subsets: train, validate and test.
