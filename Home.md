@@ -50,7 +50,7 @@ _**Note: Again, the codebase has the results of this step ready. You can skip th
 _**We set the time budget as 3 seconds.**_
 
 #### 2.3.0 Select requests from the workload and split into 3 subsets: train, validate and test.
-This step will select those requests that have at least one (hinted/not hinted) SQL query that meet the 3-second time budget, and then split them into 3 subsets: 1/3 for training, 6/1 for validation and 1/2 for testing.
+This step will select those requests that have at least one (hinted/not hinted) SQL query that meet the 3-second time budget, and then split them into 3 subsets: 1/3 for training, 1/6 for validation and 1/2 for testing.
 
 To run this step, use the following script or look into it for more information.
 ```bash
