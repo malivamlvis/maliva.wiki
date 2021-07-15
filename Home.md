@@ -3,7 +3,7 @@
 This tutorial is for setting up a working environment with a PostgreSQL database hosting 15 million NYC Taxi Yellow Trip records and a prototype implementation of the `Maliva` middleware. A user will be able to send any visualization request to Maliva and see the `hinted query` it generates with the performance comparison against the original query.
 
 ## 1 Prepare the environment
-We provide two options to prepare the environment: 
+We provide two options to prepare the environment: (We recommend **Option-1** because it is much easier.)
  - [(Option-1) using an AWS EC2 image](https://github.com/malivamlvis/maliva/wiki/Option-1-using-an-AWS-EC2-image); 
  - [(Option-2) building from scratch on an RedHat/CentOS Linux 8 machine](https://github.com/malivamlvis/maliva/wiki/Option-2-building-from-scratch-on-a-RedHat-CentOS-8-machine);
 
@@ -11,21 +11,21 @@ Once you finish either of the options, you will have a PostgreSQL hosting 15 mil
 
 ## 2 Run `Maliva` prototype
 
-_**Note: to run any of the following scripts, you will need to do these steps first:**_
+_**Note: To run any of the following scripts, you will need to do these steps first:**_
  - (1) Open a terminal (better use the `screen` or `tmux` tool to open a long-live terminal because some of the steps take hours to finish);
  - (2) Go the codebase: `cd ~\maliva`;
  - (3) Activate the Python 3 virtual environment: `source venv/bin/activate`;
  - (4) Go to the `nyc_15m` folder: `cd nyc_15m`;
 
 ### 2.1 [optional] Prepare a random query workload
-_**Note: This step includes 5 substeps:**_
+_**Note: This step will take about 3-4 hours to finish. To save time, the codebase has the results of this step ready. Unless you want to customize it or use a different environment, you can skip this step.**_
+
+_**This step includes 5 substeps:**_
  - (1) Create a sample table (10%) for training the `Approximate-QTE` and another sample table (4%) for online selectivity estimation.
  - (2) Generate 400+ random visualization requests based on the 15 million NYC Taxi data.
  - (3) Label the generated 400+ requests with the running times of the original SQL query and 7 candidate hinted SQL queries. This result will be used for training the `Approximate-QTE`, for training, and for evaluating the MDP-based hinted query generator.
  - (4) Label the online selectivity estimation queries on the sample table (4%) with running times. This will be used for providing cost of estimating hinted queries in both the training and evaluating process of the MDP-based hinted query generator.
  - (5) Collect the estimated selectivities of all 400+ requests' different possible query conditions on both sample tables. The results on the 10% sample table will be used for training the `Approximate-QTE` and the result on 4% sample table will be used for online hinted query time estimation.
-
-_**This step will take about 3-4 hours to finish. To save time, the codebase has the results of this step ready. Unless you want to customize it or use a different environment, you can skip this step.**_
 
 To run this step, use the following script or look into it for more information.
 ```bash
@@ -33,11 +33,11 @@ To run this step, use the following script or look into it for more information.
 ```
 
 ### 2.2 [optional] Train the Approximate Query Time Estimator (Approximate-QTE)
+_**Note: Again, the codebase has the results of this step ready. You can skip this step.**_
+
 This step will train 7 linear regression models based on the results from 2.1:
  - `sel_nyc_1500k_queries_nyc.csv`. This file holds the estimated selectivities of all the 400+ requests' different possible query conditions on the 10% sample table. They are the input of the linear regression models.
  - `labeled_queries_nyc.csv`. This file holds the labeled query time for each of the `Hinted Query Templates (HQT)` of all 400+ requests. They are the labeled output of the linear regression models.
-
-_**Again, the codebase has the results of this step ready. You can skip this step.**_
 
 To run this step, use the following script or look into it for more information.
 ```bash
@@ -45,12 +45,12 @@ To run this step, use the following script or look into it for more information.
 ```
 
 ### 2.3 [optional] Train the MDP-based query generators
-We set the time budget as 3 seconds.
+_**Note: Again, the codebase has the results of this step ready. You can skip this step.**_
+
+_**We set the time budget as 3 seconds.**_
 
 #### 2.3.0 Select requests from the workload and split into 3 subsets: train, validate and test.
 This step will select those requests that have at least one (hinted/not hinted) SQL query that meet the 3-second time budget, and then split them into 3 subsets: 1/3 for training, 6/1 for validation and 1/2 for testing.
-
-_**Again, the codebase has the results of this step ready. You can skip this step.**_
 
 To run this step, use the following script or look into it for more information.
 ```bash
@@ -62,8 +62,6 @@ This step will train an MDP agent using the following input:
  - `labeled_queries_nyc_tb3.0_train.csv`. This file holds the training requests.
  - `labeled_queries_nyc_tb3.0_validate.csv`. This file holds the validation requests.
 It will use the same training requests to train 5 MDP agents and use the same validation requests to select the best agent that has the highest viable query percentage.
-
-_**Again, the codebase has the results of this step ready. You can skip this step.**_
 
 To run this step, use the following script or look into it for more information.
 ```bash
@@ -77,8 +75,6 @@ This step will train an MDP agent using the following input:
  - `labeled_sel_nyc_600k_queries_nyc.csv`. This file holds the costs of estimating the selectivities of all 400+ requests' different possible query conditions. They will be used as the costs for exploring different hinted queries while training the MDP agent.
  - `sel_nyc_600k_queries_nyc.csv`. This file holds the estimiated selectivities of all 400+ requests' different possible query conditions. They will be used as input to the Approximate-QTE to estimate query time while training the MDP agent.
 It will use the same training requests to train 5 MDP agents and use the same validation requests to select the best agent that has the highest viable query percentage.
-
-_**Again, the codebase has the results of this step ready. You can skip this step.**_
 
 To run this step, use the following script or look into it for more information.
 ```bash
