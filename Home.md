@@ -4,7 +4,7 @@ This tutorial is for setting up a working environment with a PostgreSQL database
 
 ## 1 Prepare the environment
 We provide two options to prepare the environment: 
- - (Option-1) using an AWS EC2 image; 
+ - [(Option-1) using an AWS EC2 image](https://github.com/malivamlvis/maliva/wiki/Option-1-using-an-AWS-EC2-image); 
  - [(Option-2) building from scratch on an RedHat/CentOS Linux 8 machine](https://github.com/malivamlvis/maliva/wiki/Option-2-building-from-scratch-on-a-RedHat-CentOS-8-machine);
 
 Once you finish either of the options, you will have a PostgreSQL hosting 15 million NYC Taxi Yellow Trip records, the codebase under `~\maliva` directory, and Python3 environment with necessary dependencies installed.
