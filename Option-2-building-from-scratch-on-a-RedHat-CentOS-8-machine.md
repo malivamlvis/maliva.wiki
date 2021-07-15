@@ -231,4 +231,6 @@ pip install -r requirements.txt --no-cache-dir
 
 ***
 
-_**Congratulations! You have done all the preparation to run `Maliva`!**_
+_**Congratulations! You have done all the preparations to run `Maliva`!**_
+
+Please go back to [Home](https://github.com/malivamlvis/maliva/wiki) to continue `2 Run Maliva prototype`.
