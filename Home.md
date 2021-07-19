@@ -3,7 +3,7 @@
 This tutorial is for setting up a working environment with a PostgreSQL database hosting 15 million NYC Taxi Yellow Trip records and a prototype implementation of the `Maliva` middleware. A user will be able to send any visualization request to Maliva and see the `hinted query` it generates with the performance comparison against the original query.
 
 ## 1 Prepare the environment
-We provide instructions here [using an AWS EC2 image](https://github.com/malivamlvis/maliva/wiki/Option-1-using-an-AWS-EC2-image) to prepare the environment. You will have a PostgreSQL hosting 15 million NYC Taxi Yellow Trip records, the codebase under `~\maliva` directory, and Python3 environment with necessary dependencies installed.
+Follow the [instructions](https://github.com/malivamlvis/maliva/wiki/Option-1-using-an-AWS-EC2-image) to prepare the environment using an AWS EC2 image. Once you finish the steps, you will have an AWS instance with a PostgreSQL hosting 15 million NYC Taxi Yellow Trip records, the codebase under `~\maliva` directory, and Python3 environment with necessary dependencies installed.
 
 PS: For users who are interested in how the environment was built (installing and configuring PostgreSQL, downloading and importing NYC Taxi data, etc.), refer to [preparing environment from scratch](https://github.com/malivamlvis/maliva/wiki/Option-2-building-from-scratch-on-a-RedHat-CentOS-8-machine) for more information.)
 
