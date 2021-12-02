@@ -1,4 +1,4 @@
-# Maliva: Generating Hinted Queries Using Machine Learning for Middleware-Based Visualization
+# Maliva: Using Machine Learning to Rewrite Visualization Queries Under Time Constraints
 
 This tutorial is for setting up a working environment with a PostgreSQL database hosting 15 million NYC Taxi Yellow Trip records and a prototype implementation of the `Maliva` middleware. A user will be able to send any visualization request to Maliva and see the `hinted query` it generates with the performance comparison against the original query.
 
@@ -21,13 +21,13 @@ _**Note: This step will take about 3-4 hours to finish. To save time, the codeba
 _**This step includes 5 substeps:**_
  - (1) Create a sample table (10%) for training the `Approximate-QTE` and another sample table (4%) for online selectivity estimation.
  - (2) Generate 400+ random visualization requests based on the 15 million NYC Taxi data.
- - (3) Label the generated 400+ requests with the running times of the original SQL query and 7 candidate hinted SQL queries. This result will be used for training the `Approximate-QTE`, for training, and for evaluating the MDP-based hinted query generator.
- - (4) Label the online selectivity estimation queries on the sample table (4%) with running times. This will be used for providing cost of estimating hinted queries in both the training and evaluating process of the MDP-based hinted query generator.
- - (5) Collect the estimated selectivities of all 400+ requests' different possible query conditions on both sample tables. The results on the 10% sample table will be used for training the `Approximate-QTE` and the result on 4% sample table will be used for online hinted query time estimation.
+ - (3) Label the generated 400+ requests with the running times of the original SQL query and 7 candidate rewritten (by adding `hints`) SQL queries. This result will be used for training the `Approximate-QTE`, for training, and for evaluating the MDP-based query rewriter.
+ - (4) Label the online selectivity estimation queries on the sample table (4%) with running times. This will be used for providing cost of estimating rewritten queries in both the training and evaluating process of the MDP-based query rewriter.
+ - (5) Collect the estimated selectivities of all 400+ requests' different possible query conditions on both sample tables. The results on the 10% sample table will be used for training the `Approximate-QTE` and the result on 4% sample table will be used for online rewritten query time estimation.
 
 To run this step, use the following script or look into it for more information.
 ```bash
-./prepare_workload_nyc.sh
+./prepare_workload.sh
 ```
 
 ### 2.2 [optional] Train the Approximate Query Time Estimator (Approximate-QTE)
