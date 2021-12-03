@@ -34,18 +34,18 @@ To run this step, use the following script or look into it for more information.
 _**Note: Again, the codebase has the results of this step ready. You can skip this step.**_
 
 This step will train 7 linear regression models based on the results from 2.1:
- - `sel_nyc_1500k_queries_nyc.csv`. This file holds the estimated selectivities of all the 400+ requests' different possible query conditions on the 10% sample table. They are the input of the linear regression models.
- - `labeled_queries_nyc.csv`. This file holds the labeled query time for each of the `Hinted Query Templates (HQT)` of all 400+ requests. They are the labeled output of the linear regression models.
+ - `sel_nyc_1500k_queries.csv`. This file holds the estimated selectivities of all the 400+ requests' different possible query conditions on the 10% sample table. They are the input of the linear regression models.
+ - `labeled_queries.csv`. This file holds the labeled query time for each of the `Rewritten Query (RQ)` with `hints` of all 400+ requests. They are the labeled output of the linear regression models.
 
 To run this step, use the following script or look into it for more information.
 ```bash
-./run_train_query_estimator_nyc.sh
+./run_train_query_estimator.sh
 ```
 
 ### 2.3 [optional] Train the MDP-based query generators
 _**Note: Again, the codebase has the results of this step ready. You can skip this step.**_
 
-_**We set the time budget as 3 seconds.**_
+_**We set the time budget as 3 seconds based on the volume of data and the machine configuration.**_
 
 #### 2.3.0 Select requests from the workload and split into 3 subsets: train, validate and test.
 This step will select those requests that have at least one (hinted/not hinted) SQL query that meet the 3-second time budget, and then split them into 3 subsets: 1/3 for training, 1/6 for validation and 1/2 for testing.
