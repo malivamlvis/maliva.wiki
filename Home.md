@@ -48,55 +48,55 @@ _**Note: Again, the codebase has the results of this step ready. You can skip th
 _**We set the time budget as 3 seconds based on the volume of data and the machine configuration.**_
 
 #### 2.3.0 Select requests from the workload and split into 3 subsets: train, validate and test.
-This step will select those requests that have at least one (hinted/not hinted) SQL query that meet the 3-second time budget, and then split them into 3 subsets: 1/3 for training, 1/6 for validation and 1/2 for testing.
+This step will select those requests that have at least one rewritten query that meet the 3-second time budget, and then split them into 3 subsets: 1/3 for training, 1/6 for validation and 1/2 for testing.
 
 To run this step, use the following script or look into it for more information.
 ```bash
-./run_select_queries_nyc.sh
+./run_select_queries.sh
 ```
 
 #### 2.3.1 Train the MDP-based query generator using the Accurate-QTE.
 This step will train an MDP agent using the following input:
- - `labeled_queries_nyc_tb3.0_train.csv`. This file holds the training requests.
- - `labeled_queries_nyc_tb3.0_validate.csv`. This file holds the validation requests.
+ - `labeled_queries_tb3.0_train.csv`. This file holds the training requests.
+ - `labeled_queries_tb3.0_validate.csv`. This file holds the validation requests.
 It will use the same training requests to train 5 MDP agents and use the same validation requests to select the best agent that has the highest viable query percentage.
 
 To run this step, use the following script or look into it for more information.
 ```bash
-./run_select_dqn_v0_nyc.sh 
+./run_select_dqn_v0.sh 
 ```
 
 #### 2.3.2 Train the MDP-based query generator using the Approximate-QTE.
 This step will train an MDP agent using the following input:
- - `labeled_queries_nyc_tb3.0_train.csv`. This file holds the training requests.
- - `labeled_queries_nyc_tb3.0_validate.csv`. This file holds the validation requests.
- - `labeled_sel_nyc_600k_queries_nyc.csv`. This file holds the costs of estimating the selectivities of all 400+ requests' different possible query conditions. They will be used as the costs for exploring different hinted queries while training the MDP agent.
- - `sel_nyc_600k_queries_nyc.csv`. This file holds the estimiated selectivities of all 400+ requests' different possible query conditions. They will be used as input to the Approximate-QTE to estimate query time while training the MDP agent.
+ - `labeled_queries_tb3.0_train.csv`. This file holds the training requests.
+ - `labeled_queries_tb3.0_validate.csv`. This file holds the validation requests.
+ - `labeled_sel_nyc_600k_queries.csv`. This file holds the costs of estimating the selectivities of all 400+ requests' different possible query conditions. They will be used as the costs for exploring different rewritten queries while training the MDP agent.
+ - `sel_nyc_600k_queries.csv`. This file holds the estimiated selectivities of all 400+ requests' different possible query conditions. They will be used as input to the Approximate-QTE to estimate query time while training the MDP agent.
 It will use the same training requests to train 5 MDP agents and use the same validation requests to select the best agent that has the highest viable query percentage.
 
 To run this step, use the following script or look into it for more information.
 ```bash
-./run_select_dqn_v2_nyc.sh 
+./run_select_dqn_v2.sh 
 ```
 
 ### 2.4 Evaluate the MDP-based query generators
 #### 2.4.1 Evaluate the MDP-based query generator using the Accurate-QTE.
-This step will use the trained MDP agent (`dqn_tb3.0_uc0.04.v0.model`) to generate hinted queries for each testing request in `labeled_queries_nyc_tb3.0_test.csv`. Other files used are similar to those in training.
+This step will use the trained MDP agent (`dqn_tb3.0_uc0.04.v0.model`) to generate rewritten queries for each testing request in `labeled_queries_tb3.0_test.csv`. Other files used are similar to those in training.
 
 To run this step, use the following script.
 ```bash
-./run_evaluate_dqn_v0_nyc.sh
+./run_evaluate_dqn_v0.sh
 ```
-The output is the file `labeled_queries_nyc_tb3.0_test_evaluated_uc0.04.v0.csv`.
+The output is the file `labeled_queries_tb3.0_test_evaluated_uc0.04.v0.csv`.
 
 #### 2.4.2 Evaluate the MDP-based query generator using the Approximate-QTE.
-This step will use the trained MDP agent (`dqn_tb3.0_600k.v2.model`) to generate hinted queries for each testing request in `labeled_queries_nyc_tb3.0_test.csv`. Other files used are similar to those in training.
+This step will use the trained MDP agent (`dqn_tb3.0_600k.v2.model`) to generate rewritten queries for each testing request in `labeled_queries_tb3.0_test.csv`. Other files used are similar to those in training.
 
 To run this step, use the following script.
 ```bash
-./run_evaluate_dqn_v2_nyc.sh
+./run_evaluate_dqn_v2.sh
 ```
-The output is the file `labeled_queries_nyc_tb3.0_test_evaluated_600k.v2.csv`.
+The output is the file `labeled_queries_tb3.0_test_evaluated_600k.v2.csv`.
 
 #### 2.4.3 Interprete the testing results.
 
