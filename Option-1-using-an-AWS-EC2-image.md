@@ -6,7 +6,7 @@ An AWS account.
 
 Go to `aws.amazon.com` --> Sign In to the Console --> `Services` --> `EC2` --> `Instances` --> `Launch instances`;
 
-In `Step 1: Choose an Amazon Machine Image (AMI)` --> search `maliva-tutorial` in `Community AMIs` --> select it;
+In `Step 1: Choose an Amazon Machine Image (AMI)` --> search `maliva-tutorial-new` in `Community AMIs` --> select it;
 
 In `Step 2: Choose Instance Type` --> select `t2.medium`;
 
