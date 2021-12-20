@@ -59,7 +59,7 @@ host    all             all             ::1/128            md5
 ```bash
 vi /var/lib/pgsql/9.6/data/postgresql.conf
 ```
-Change the following two variables' values to be consistent with your environment (here we assume the machine has 1GB RAM)
+Change the following two variables' values to be consistent with your environment (here we assume the machine has 4GB RAM)
 ```bash
 # Data Cache, should be 1/4 of total RAM
 shared_buffers = 1GB                   # min 128kB
